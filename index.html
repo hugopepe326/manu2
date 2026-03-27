@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plan de Estudio Gradual | Segundo Ciclo - Cordoba</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --ink: #1f2933;
+        --sky: #e5f4ff;
+        --sun: #ffb703;
+        --berry: #e63946;
+        --mint: #2a9d8f;
+        --plum: #6d597a;
+        --cream: #fff7e6;
+        --cloud: #f6f7fb;
+      }
+
+      body {
+        font-family: "Baloo 2", system-ui, sans-serif;
+        color: var(--ink);
+        background: radial-gradient(circle at top, #fef9ef 0%, #f0f7ff 45%, #eef7f2 100%);
+      }
+
+      .title-font {
+        font-family: "Source Serif 4", serif;
+      }
+
+      .glass {
+        background: rgba(255, 255, 255, 0.78);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+      }
+
+      .pattern {
+        background-image: radial-gradient(circle, rgba(42, 157, 143, 0.2) 1px, transparent 1px);
+        background-size: 28px 28px;
+      }
+
+      .fade-up {
+        animation: fadeUp 0.9s ease both;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .chip {
+        border-radius: 999px;
+        padding: 0.35rem 0.9rem;
+        font-weight: 600;
+        font-size: 0.85rem;
+      }
+
+      .shadow-soft {
+        box-shadow: 0 18px 45px rgba(31, 41, 51, 0.12);
+      }
+
+      .quiz-option input:checked + span {
+        border-color: var(--mint);
+        background: rgba(42, 157, 143, 0.1);
+      }
+
+      .option-correct {
+        border-color: var(--mint);
+        background: rgba(42, 157, 143, 0.15);
+      }
+
+      .option-wrong {
+        border-color: var(--berry);
+        background: rgba(230, 57, 70, 0.12);
+      }
+
+      .page {
+        scroll-margin-top: 6rem;
+      }
+
+      .section-shell {
+        border-radius: 32px;
+        padding: 2rem;
+        border: 2px solid rgba(255, 255, 255, 0.7);
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: 0 18px 45px rgba(31, 41, 51, 0.12);
+      }
+
+      .section-shell.math {
+        background: linear-gradient(135deg, rgba(42, 157, 143, 0.12), rgba(229, 244, 255, 0.7));
+        border-color: rgba(42, 157, 143, 0.35);
+      }
+
+      .section-shell.lang {
+        background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(237, 231, 246, 0.8));
+        border-color: rgba(109, 89, 122, 0.3);
+      }
+
+      .icon-badge {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        box-shadow: 0 12px 24px rgba(31, 41, 51, 0.15);
+      }
+
+      .icon-math {
+        background: linear-gradient(135deg, #2a9d8f, #64d2b6);
+      }
+
+      .icon-lang {
+        background: linear-gradient(135deg, #e63946, #ffb703);
+      }
+
+      .icon-route {
+        background: linear-gradient(135deg, #6d597a, #b565a7);
+      }
+
+      .icon-progress {
+        background: linear-gradient(135deg, #0096c7, #2a9d8f);
+      }
+
+      .mini-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        border: 2px solid rgba(31, 41, 51, 0.1);
+        background: #fff;
+        color: var(--ink);
+      }
+
+      .floating-index {
+        position: fixed;
+        right: 1.5rem;
+        bottom: 1.5rem;
+        z-index: 40;
+      }
+
+      .progress-ring {
+        background: conic-gradient(var(--mint) var(--progress, 0%), #e5e7eb 0);
+      }
+
+      @media print {
+        header {
+          position: static;
+        }
+
+        .no-print {
+          display: none !important;
+        }
+
+        .page {
+          break-before: page;
+          page-break-before: always;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen">
+    <header class="sticky top-0 z-30 glass">
+      <nav class="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-xl bg-[var(--mint)] text-white grid place-items-center font-bold">
+            6+
+          </div>
+          <div>
+            <p class="text-sm uppercase tracking-wide text-gray-500">Plan de estudio gradual</p>
+            <h1 class="text-lg font-bold">Segundo Ciclo - Cordoba</h1>
+          </div>
+        </div>
+        <div class="hidden items-center gap-5 text-sm font-semibold md:flex">
+          <a class="hover:text-[var(--mint)]" href="#ruta">Ruta</a>
+          <a class="hover:text-[var(--mint)]" href="#matematicas">Matematicas</a>
+          <a class="hover:text-[var(--mint)]" href="#lengua">Lengua</a>
+          <a class="hover:text-[var(--mint)]" href="#seguimiento">Seguimiento</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="mx-auto w-full max-w-6xl px-6 pb-20">
+      <section class="grid gap-10 py-12 lg:grid-cols-[1.1fr,0.9fr]">
+        <div class="flex flex-col gap-6 fade-up">
+          <div class="flex flex-wrap gap-3">
+            <span class="chip bg-[var(--cream)] text-[var(--plum)]">Progresiones de Aprendizaje</span>
+            <span class="chip bg-[var(--sky)] text-[var(--mint)]">NAP + Cordoba</span>
+            <span class="chip bg-white text-[var(--berry)]">10 años</span>
+          </div>
+          <h2 class="title-font text-4xl font-semibold text-[var(--ink)] md:text-5xl">
+            Plan completo, gradual y motivador para el ingreso al secundario
+          </h2>
+          <p class="text-lg text-gray-600">
+            Diseñado para reforzar saberes del Segundo Ciclo (4.° a 6.° grado) con
+            actividades paso a paso, micro desafíos y evaluaciones formativas.
+            Incluye cuestionarios, formularios, multiple choice y dos infografias
+            para visualizar el progreso.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a
+              class="rounded-full bg-[var(--mint)] px-6 py-3 text-white font-semibold shadow-soft"
+              href="#ruta"
+              >Ver ruta de estudio</a
+            >
+            <a
+              class="rounded-full border border-gray-200 bg-white px-6 py-3 font-semibold"
+              href="#cuestionarios-matematicas"
+              >Ir a cuestionarios</a
+            >
+          </div>
+        </div>
+        <div class="glass pattern relative rounded-3xl p-8 shadow-soft fade-up">
+          <div class="absolute right-6 top-6 rounded-full bg-[var(--sun)]/20 px-4 py-2 text-xs font-semibold text-[var(--ink)]">
+            12 semanas
+          </div>
+          <h3 class="text-xl font-semibold">Sesion tipo (60-75 min)</h3>
+          <div class="mt-6 space-y-4 text-sm text-gray-700">
+            <div class="flex items-start gap-4">
+              <div class="h-10 w-10 rounded-xl bg-[var(--sky)] grid place-items-center font-bold">1</div>
+              <div>
+                <p class="font-semibold">Entrada activa</p>
+                <p>5-10 min de juego mental o lectura expresiva.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="h-10 w-10 rounded-xl bg-[var(--cream)] grid place-items-center font-bold">2</div>
+              <div>
+                <p class="font-semibold">Concepto + ejemplo</p>
+                <p>15-20 min con modelado, dibujos o esquemas.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="h-10 w-10 rounded-xl bg-[var(--sky)] grid place-items-center font-bold">3</div>
+              <div>
+                <p class="font-semibold">Practica guiada</p>
+                <p>15-20 min, con consignas escalonadas.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="h-10 w-10 rounded-xl bg-[var(--cream)] grid place-items-center font-bold">4</div>
+              <div>
+                <p class="font-semibold">Desafio autonomo</p>
+                <p>10-15 min de resolucion sin ayuda.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="h-10 w-10 rounded-xl bg-[var(--sky)] grid place-items-center font-bold">5</div>
+              <div>
+                <p class="font-semibold">Cierre reflexivo</p>
+                <p>Mini formulario de autoevaluacion y meta semanal.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="indice" class="mt-4">
+        <div class="flex flex-col gap-4">
+          <h3 class="title-font text-2xl font-semibold">Indice por hojas</h3>
+          <p class="text-sm text-gray-600">
+            Acceso directo a cada materia y a sus actividades sin mezclar contenidos.
+          </p>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-3 text-xs font-semibold text-gray-600">
+          <span class="chip bg-[var(--sky)] text-[var(--mint)]">Matematicas</span>
+          <span class="chip bg-[var(--cream)] text-[var(--berry)]">Lengua</span>
+          <span class="chip bg-[var(--plum)]/20 text-[var(--plum)]">6.° y autonomia</span>
+          <span class="chip bg-[var(--sun)]/20 text-[var(--ink)]">Seguimiento</span>
+        </div>
+        <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div class="glass rounded-2xl p-4 shadow-soft hover:-translate-y-1 transition">
+            <a class="flex items-center gap-3" href="#ruta">
+              <span class="icon-badge icon-route">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z" />
+                  <path d="M9 4v14" />
+                  <path d="M15 6v14" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-xs uppercase tracking-wide text-gray-500">Hoja base</p>
+                <p class="text-lg font-semibold">Ruta de 12 semanas</p>
+              </div>
+            </a>
+          </div>
+          <div class="glass rounded-2xl p-4 shadow-soft hover:-translate-y-1 transition">
+            <a class="flex items-center gap-3" href="#matematicas">
+              <span class="icon-badge icon-math">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="5" y="3" width="14" height="18" rx="2" />
+                  <path d="M8 7h8" />
+                  <path d="M8 11h3" />
+                  <path d="M13 11h3" />
+                  <path d="M8 15h3" />
+                  <path d="M13 15h3" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-xs uppercase tracking-wide text-gray-500">Hoja 1</p>
+                <p class="text-lg font-semibold">Matematicas + Cuestionarios</p>
+              </div>
+            </a>
+            <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-gray-500">
+              <a class="hover:text-[var(--mint)]" href="#math-grade-4">4.°</a>
+              <a class="hover:text-[var(--mint)]" href="#math-grade-5">5.°</a>
+              <a class="hover:text-[var(--mint)]" href="#math-grade-6">6.°</a>
+              <a class="hover:text-[var(--mint)]" href="#math-quiz-4">Quiz 4.°</a>
+              <a class="hover:text-[var(--mint)]" href="#math-quiz-5">Quiz 5.°</a>
+              <a class="hover:text-[var(--mint)]" href="#math-quiz-6">Quiz 6.°</a>
+            </div>
+          </div>
+          <div class="glass rounded-2xl p-4 shadow-soft hover:-translate-y-1 transition">
+            <a class="flex items-center gap-3" href="#lengua">
+              <span class="icon-badge icon-lang">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 6a2 2 0 0 1 2-2h6a3 3 0 0 1 3 3v13H6a2 2 0 0 0-2 2V6z" />
+                  <path d="M20 6a2 2 0 0 0-2-2h-6" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-xs uppercase tracking-wide text-gray-500">Hoja 2</p>
+                <p class="text-lg font-semibold">Lengua + Cuestionarios</p>
+              </div>
+            </a>
+            <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-gray-500">
+              <a class="hover:text-[var(--plum)]" href="#lengua-grade-4">4.°</a>
+              <a class="hover:text-[var(--plum)]" href="#lengua-grade-5">5.°</a>
+              <a class="hover:text-[var(--plum)]" href="#lengua-grade-6">6.°</a>
+              <a class="hover:text-[var(--plum)]" href="#lengua-quiz-4">Quiz 4.°</a>
+              <a class="hover:text-[var(--plum)]" href="#lengua-quiz-5">Quiz 5.°</a>
+              <a class="hover:text-[var(--plum)]" href="#lengua-quiz-6">Quiz 6.°</a>
+            </div>
+          </div>
+          <div class="glass rounded-2xl p-4 shadow-soft hover:-translate-y-1 transition">
+            <a class="flex items-center gap-3" href="#seguimiento">
+              <span class="icon-badge icon-progress">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19h16" />
+                  <path d="M7 16V8" />
+                  <path d="M12 16V5" />
+                  <path d="M17 16v-6" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-xs uppercase tracking-wide text-gray-500">Hoja 3</p>
+                <p class="text-lg font-semibold">Seguimiento y progreso</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="ruta" class="mt-6">
+        <div class="flex flex-col gap-4">
+          <h3 class="title-font text-3xl font-semibold">Ruta de 12 semanas</h3>
+          <p class="text-gray-600">
+            Cada bloque trabaja contenidos de 4.°, 5.° y 6.° con progresion: base,
+            consolidacion y autonomia. Se alternan matematica y lengua en la semana.
+          </p>
+        </div>
+        <div class="mt-8 grid gap-6 lg:grid-cols-3">
+          <article id="ruta-1" class="glass rounded-3xl p-6 shadow-soft">
+            <div class="flex items-center gap-3">
+              <span class="mini-icon bg-[var(--sky)] text-[var(--mint)] border-[var(--mint)]/30">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.6L12 16l-4.9 2.6.9-5.6-4-3.9 5.5-.8z" />
+                </svg>
+              </span>
+              <p class="text-sm font-semibold text-[var(--mint)]">Semanas 1-4</p>
+            </div>
+            <h4 class="text-xl font-bold">Bloque 1 | Base 4.°</h4>
+            <ul class="mt-4 space-y-2 text-sm text-gray-600">
+              <li>Matematicas: numeros hasta 100.000, operaciones y fracciones simples.</li>
+              <li>Geometria: triangulos, circulos, medidas basicas.</li>
+              <li>Lengua: cuentos, noticias, cartas, puntuacion.</li>
+              <li>Gram: sustantivos, adjetivos, verbos, acentuacion general.</li>
+              <li>Meta: resolver problemas con ayuda minima.</li>
+            </ul>
+          </article>
+          <article id="ruta-2" class="glass rounded-3xl p-6 shadow-soft">
+            <div class="flex items-center gap-3">
+              <span class="mini-icon bg-[var(--cream)] text-[var(--berry)] border-[var(--berry)]/30">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 18l6-8 4 5 3-4 5 7" />
+                  <path d="M3 18h18" />
+                </svg>
+              </span>
+              <p class="text-sm font-semibold text-[var(--berry)]">Semanas 5-8</p>
+            </div>
+            <h4 class="text-xl font-bold">Bloque 2 | Consolidacion 5.°</h4>
+            <ul class="mt-4 space-y-2 text-sm text-gray-600">
+              <li>Matematicas: millones, operaciones combinadas, fracciones y decimales.</li>
+              <li>Geometria: angulos, cuadrilateros, perimetro.</li>
+              <li>Lengua: textos de estudio, cronicas, poemas.</li>
+              <li>Gram: campos semanticos, tiempos verbales.</li>
+              <li>Meta: explicar estrategias y justificar respuestas.</li>
+            </ul>
+          </article>
+          <article id="ruta-3" class="glass rounded-3xl p-6 shadow-soft">
+            <div class="flex items-center gap-3">
+              <span class="mini-icon bg-[var(--plum)]/20 text-[var(--plum)] border-[var(--plum)]/30">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14" />
+                  <path d="M6 11l6-6 6 6" />
+                </svg>
+              </span>
+              <p class="text-sm font-semibold text-[var(--plum)]">Semanas 9-12</p>
+            </div>
+            <h4 class="text-xl font-bold">Bloque 3 | Autonomia 6.°</h4>
+            <ul class="mt-4 space-y-2 text-sm text-gray-600">
+              <li>Matematicas: mcm, dcm, potencia, porcentaje.</li>
+              <li>Geometria: poligonos, prismas, area y volumen.</li>
+              <li>Lengua: novelas cortas, opinion, argumentacion.</li>
+              <li>Gram: sujeto-predicado, tilde diacritica.</li>
+              <li>Meta: resolver desafios sin ayuda y autoevaluar.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="matematicas" class="mt-14 page section-shell math relative overflow-hidden">
+        <div class="no-print absolute -top-8 -right-8 h-28 w-28 rounded-full bg-[var(--sun)]/20"></div>
+        <div class="no-print absolute -bottom-10 left-10 h-24 w-24 rounded-full bg-[var(--mint)]/15"></div>
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <span class="icon-badge icon-math">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="5" y="3" width="14" height="18" rx="2" />
+                <path d="M8 7h8" />
+                <path d="M8 11h3" />
+                <path d="M13 11h3" />
+                <path d="M8 15h3" />
+                <path d="M13 15h3" />
+              </svg>
+            </span>
+            <div>
+              <p class="text-xs uppercase tracking-wide text-gray-500">Hoja de Matematicas</p>
+              <h3 class="title-font text-3xl font-semibold">Matematicas</h3>
+            </div>
+          </div>
+          <p class="text-gray-600">Foco en numeros, operaciones, geometria y medida. Cada grado tiene una mini ruta con practica y desafio.</p>
+        </div>
+        <div class="mt-8 grid gap-6 lg:grid-cols-3">
+          <article id="math-grade-4" class="glass rounded-3xl p-6 shadow-soft bg-white/80 border border-[var(--mint)]/15">
+            <div class="flex items-center gap-3">
+              <span class="mini-icon bg-[var(--sky)] text-[var(--mint)] border-[var(--mint)]/30">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="6" width="16" height="12" rx="2" />
+                  <path d="M8 6v3" />
+                  <path d="M12 6v5" />
+                  <path d="M16 6v3" />
+                </svg>
+              </span>
+              <span class="chip bg-[var(--sky)] text-[var(--mint)]">4.° grado</span>
+            </div>
+            <h4 class="mt-4 text-xl font-bold">Numeros y medidas basicas</h4>
+            <ul class="mt-4 space-y-2 text-sm text-gray-600">
+              <li>Numeros hasta 100.000 y operaciones con dos cifras.</li>
+              <li>Fracciones simples en contextos reales.</li>
+              <li>Uso de regla, escuadra y compas.</li>
+              <li>Triangulos y circulos.</li>
+              <li>Longitud, capacidad y peso.</li>
+            </ul>
+            <div class="mt-6 rounded-2xl bg-white p-4 text-sm">
+              <p class="font-semibold">Desafio semanal</p>
+              <p>Resolver 4 problemas de dinero con fracciones y decimales.</p>
+            </div>
+          </article>
+          <article id="math-grade-5" class="glass rounded-3xl p-6 shadow-soft bg-white/80 border border-[var(--berry)]/15">
+            <div class="flex items-center gap-3">
+              <span class="mini-icon bg-[var(--cream)] text-[var(--berry)] border-[var(--berry)]/30">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="7" r="1.5" />
+                  <circle cx="12" cy="17" r="1.5" />
+                  <path d="M5 12h14" />
+                </svg>
+              </span>
+              <span class="chip bg-[var(--cream)] text-[var(--berry)]">5.° grado</span>
+            </div>
+            <h4 class="mt-4 text-xl font-bold">Operaciones combinadas y perimetro</h4>
+            <ul class="mt-4 space-y-2 text-sm text-gray-600">
+              <li>Numeros en millones y calculo mental.</li>
+              <li>Fracciones y decimales: comparar, sumar y restar.</li>
+              <li>Proporcionalidad directa con recetas o mapas.</li>
+              <li>Angulos, triangulos y cuadrilateros.</li>
+              <li>Perimetro de figuras planas.</li>
+            </ul>
+            <div class="mt-6 rounded-2xl bg-white p-4 text-sm">
+              <p class="font-semibold">Desafio semanal</p>
+              <p>Crear una receta para 6 personas a partir de una para 3.</p>
+            </div>
+          </article>
+          <article id="math-grade-6" class="glass rounded-3xl p-6 shadow-soft bg-white/80 border border-[var(--plum)]/15">
+            <div class="flex items-center gap-3">
+              <span class="mini-icon bg-[var(--plum)]/20 text-[var(--plum)] border-[var(--plum)]/30">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 18L18 6" />
+                  <circle cx="7" cy="7" r="2" />
+                  <circle cx="17" cy="17" r="2" />
+                </svg>
+              </span>
+              <span class="chip bg-[var(--plum)]/20 text-[var(--plum)]">6.° grado</span>
+            </div>
+            <h4 class="mt-4 text-xl font-bold">Potencias, porcentaje y volumen</h4>
+            <ul class="mt-4 space-y-2 text-sm text-gray-600">
+              <li>Mcm, dcm y descomposicion en factores.</li>
+              <li>Potenciacion y radicacion basica.</li>
+              <li>Multiplicar y dividir fracciones y decimales.</li>
+              <li>Porcentaje en descuentos y estadisticas.</li>
+              <li>Prismas, piramides, area y volumen.</li>
+            </ul>
+            <div class="mt-6 rounded-2xl bg-white p-4 text-sm">
+              <p class="font-semibold">Desafio semanal</p>
+              <p>Calcular el volumen de una caja para un envio real.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-[1.2fr,0.8fr]">
+          <div class="glass rounded-3xl p-6 shadow-soft">
+            <div class="flex items-center gap-3">
+              <span class="mini-icon bg-[var(--sky)] text-[var(--mint)] border-[var(--mint)]/30">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 18h16" />
+                  <path d="M7 15l3-3 3 3 4-5" />
+                  <circle cx="7" cy="15" r="1" />
+                  <circle cx="10" cy="12" r="1" />
+                  <circle cx="13" cy="15" r="1" />
+                  <circle cx="17" cy="10" r="1" />
+                </svg>
+              </span>
+              <h4 class="text-xl font-bold">Infografia: camino de numeros a porcentajes</h4>
+            </div>
+            <p class="mt-2 text-sm text-gray-600">Visualiza la progresion del pensamiento numerico.</p>
+            <div class="mt-6 overflow-hidden rounded-2xl bg-white p-4">
+              <svg viewBox="0 0 700 260" class="h-60 w-full" role="img" aria-label="Progresion matematica">
+                <defs>
+                  <linearGradient id="mathFlow" x1="0" x2="1">
+                    <stop offset="0%" stop-color="#2a9d8f" />
+                    <stop offset="100%" stop-color="#ffb703" />
+                  </linearGradient>
+                </defs>
+                <rect x="20" y="40" width="190" height="70" rx="20" fill="#e5f4ff" />
+                <text x="45" y="82" font-size="18" font-weight="600" fill="#1f2933">Naturales</text>
+                <rect x="255" y="20" width="190" height="70" rx="20" fill="#fff1d9" />
+                <text x="280" y="62" font-size="18" font-weight="600" fill="#1f2933">Fracciones</text>
+                <rect x="255" y="130" width="190" height="70" rx="20" fill="#e0f2f1" />
+                <text x="285" y="172" font-size="18" font-weight="600" fill="#1f2933">Decimales</text>
+                <rect x="490" y="70" width="190" height="70" rx="20" fill="#f6e9ff" />
+                <text x="525" y="112" font-size="18" font-weight="600" fill="#1f2933">Porcentaje</text>
+                <path d="M210 75 L255 55" stroke="url(#mathFlow)" stroke-width="4" />
+                <path d="M210 75 L255 165" stroke="url(#mathFlow)" stroke-width="4" />
+                <path d="M445 55 L490 105" stroke="url(#mathFlow)" stroke-width="4" />
+                <path d="M445 165 L490 105" stroke="url(#mathFlow)" stroke-width="4" />
+                <circle cx="210" cy="75" r="6" fill="#2a9d8f" />
+                <circle cx="255" cy="55" r="6" fill="#ffb703" />
+                <circle cx="255" cy="165" r="6" fill="#ffb703" />
+                <circle cx="490" cy="105" r="6" fill="#2a9d8f" />
+                <text x="25" y="230" font-size="14" fill="#6b7280">De operaciones simples a proporciones y porcentajes.</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="glass rounded-3xl p-6 shadow-soft">
+            <div class="flex items-center gap-3">
+              <span class="mini-icon bg-[var(--sky)] text-[var(--mint)] border-[var(--mint)]/30">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="6" y="4" width="12" height="16" rx="2" />
+                  <path d="M9 8h6" />
+                  <path d="M9 12h6" />
+                  <path d="M9 16h4" />
+                </svg>
+              </span>
+              <h4 class="text-xl font-bold">Mini formulario matematico</h4>
+            </div>
+            <p class="mt-2 text-sm text-gray-600">Completar despues de cada bloque semanal.</p>
+            <form class="mt-4 space-y-4 text-sm">
+              <label class="block">
+                <span class="font-semibold">¿Que tema se te hizo mas facil?</span>
+                <input
+                  class="mt-2 w-full rounded-xl border border-gray-200 p-2"
+                  type="text"
+                  placeholder="Ej: perimetro, fracciones..."
+                />
+              </label>
+              <label class="block">
+                <span class="font-semibold">Nivel de seguridad</span>
+                <select class="mt-2 w-full rounded-xl border border-gray-200 p-2">
+                  <option>Estoy segura</option>
+                  <option>Necesito un poco mas</option>
+                  <option>Quiero repasar con ayuda</option>
+                </select>
+              </label>
+              <label class="block">
+                <span class="font-semibold">Problema favorito de la semana</span>
+                <textarea
+                  class="mt-2 w-full rounded-xl border border-gray-200 p-2"
+                  rows="3"
+                  placeholder="Escribe el problema que mas te gusto"
+                ></textarea>
+              </label>
+              <button type="button" class="rounded-full bg-[var(--mint)] px-4 py-2 text-white">Guardar</button>
+            </form>
+          </div>
+        </div>
+
+        <div id="cuestionarios-matematicas" class="mt-12">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              <span class="mini-icon bg-[var(--sky)] text-[var(--mint)] border-[var(--mint)]/30">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="8" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </span>
+              <h4 class="text-2xl font-bold">Cuestionarios de Matematicas</h4>
+            </div>
+            <p class="text-sm text-gray-600">
+              Evaluaciones separadas por grado para mantener los conceptos claros. Recomendada una por semana.
+            </p>
+          </div>
+          <div class="mt-6 grid gap-6 lg:grid-cols-2">
+            <div id="math-quiz-4" class="glass rounded-3xl p-6 shadow-soft bg-white/85 border border-[var(--mint)]/20" data-quiz="math4">
+              <div class="flex items-center gap-3">
+                <span class="mini-icon bg-[var(--sky)] text-[var(--mint)] border-[var(--mint)]/30">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="4" y="6" width="16" height="12" rx="2" />
+                    <path d="M8 6v3" />
+                    <path d="M12 6v5" />
+                    <path d="M16 6v3" />
+                  </svg>
+                </span>
+                <h4 class="text-xl font-bold">Matematicas 4.°</h4>
+              </div>
+              <form class="mt-4 space-y-4 text-sm">
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">1. ¿Cuanto es 3.500 + 2.480?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q1" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">5.880</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q1" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">5.980</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q1" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">6.080</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">2. La mitad de 18 es...</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q2" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">9</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q2" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">8</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">3. ¿Cuanto es 48 x 3?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q3" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">144</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q3" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">134</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q3" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">124</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">4. ¿Que fraccion representa un cuarto?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q4" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">1/4</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q4" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">1/2</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q4" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">3/4</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">5. ¿Cuanto es 72 / 8?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q5" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">8</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q5" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">9</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q5" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">12</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">6. ¿Cuanto es 4.250 - 1.780?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q6" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">2.370</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q6" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">2.470</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q6" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">2.570</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">7. ¿Cuanto es 3/4 de 20?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q7" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">12</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q7" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">15</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q7" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">18</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">8. Si tenes $12,50 y sumas $7,80, ¿cuanto tenes?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q8" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">$19,30</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q8" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">$20,30</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q8" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">$21,30</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">9. ¿Que unidad se usa para pesar frutas?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q9" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Litro</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q9" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Kilogramo</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q9" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Metro</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">10. ¿Cuantos lados tiene un triangulo?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q10" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">3</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q10" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">4</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m4q10" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">5</span>
+                  </label>
+                </fieldset>
+              </form>
+              <button class="mt-4 rounded-full bg-[var(--mint)] px-4 py-2 text-white" data-action="grade">Calcular puntaje</button>
+              <p class="mt-3 text-sm font-semibold" data-result></p>
+              <div class="mt-4 hidden rounded-2xl bg-white p-4 text-sm" data-explanations>
+                <p class="font-semibold">Respuestas explicadas</p>
+                <ol class="mt-2 list-decimal space-y-2 pl-5 text-gray-600">
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 5.980. Paso 1: 3.500 + 2.000 = 5.500. Paso 2: 5.500 + 480 = 5.980.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 9. Paso 1: mitad es dividir por 2. Paso 2: 18 ÷ 2 = 9.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 144. Paso 1: 48 x (2 + 1) = 96 + 48. Paso 2: 96 + 48 = 144.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 1/4. Paso 1: dividir en 4 partes iguales. Paso 2: elegir 1 parte.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 9. Paso 1: 72 ÷ 8. Paso 2: 8 x 9 = 72.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 2.470. Paso 1: 4.250 - 1.000 = 3.250. Paso 2: 3.250 - 780 = 2.470.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 15. Paso 1: 20 ÷ 4 = 5. Paso 2: 5 x 3 = 15.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> $20,30. Paso 1: 12,50 + 7,00 = 19,50. Paso 2: +0,80 = 20,30.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Kilogramo. Paso 1: el peso se mide en kg. Paso 2: litro es capacidad y metro es longitud.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 3. Paso 1: un triangulo es un poligono. Paso 2: siempre tiene 3 lados.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div id="math-quiz-5" class="glass rounded-3xl p-6 shadow-soft bg-white/85 border border-[var(--berry)]/20" data-quiz="math5">
+              <div class="flex items-center gap-3">
+                <span class="mini-icon bg-[var(--cream)] text-[var(--berry)] border-[var(--berry)]/30">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="7" r="1.5" />
+                    <circle cx="12" cy="17" r="1.5" />
+                    <path d="M5 12h14" />
+                  </svg>
+                </span>
+                <h4 class="text-xl font-bold">Matematicas 5.°</h4>
+              </div>
+              <form class="mt-4 space-y-4 text-sm">
+                <fieldset class="space-y-3" data-answer="c">
+                  <legend class="font-semibold">1. ¿Cual es el resultado de 5 x (8 + 2)?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q1" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">45</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q1" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">42</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q1" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">50</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">2. 0,75 es equivalente a...</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q2" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">3/4</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q2" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">1/2</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">3. Si 3 cuadernos cuestan $900, ¿cuanto cuestan 6?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q3" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">$1.200</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q3" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">$1.800</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q3" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">$2.100</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">4. ¿Cual es el orden correcto de 0,4; 0,65; 0,5?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q4" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">0,4 - 0,5 - 0,65</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q4" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">0,5 - 0,4 - 0,65</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q4" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">0,65 - 0,5 - 0,4</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">5. ¿Cuanto es 36 / 6 + 4?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q5" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">8</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q5" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">10</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q5" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">12</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">6. ¿Cuanto es 2/3 + 1/3?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q6" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">1</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q6" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">2/3</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q6" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">1/3</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">7. ¿Cuanto es 1,2 + 0,45?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q7" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">1,55</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q7" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">1,65</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q7" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">1,75</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">8. Si 5 metros de cinta cuestan $2.500, ¿cuanto cuestan 10 metros?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q8" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">$3.500</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q8" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">$5.000</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q8" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">$7.500</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">9. ¿Cual es el perimetro de un rectangulo de 5 cm por 3 cm?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q9" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">15 cm</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q9" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">16 cm</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q9" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">18 cm</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">10. Un triangulo con lados 4, 4 y 6 es...</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q10" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Escaleno</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q10" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Isosceles</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m5q10" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Equilatero</span>
+                  </label>
+                </fieldset>
+              </form>
+              <button class="mt-4 rounded-full bg-[var(--mint)] px-4 py-2 text-white" data-action="grade">Calcular puntaje</button>
+              <p class="mt-3 text-sm font-semibold" data-result></p>
+              <div class="mt-4 hidden rounded-2xl bg-white p-4 text-sm" data-explanations>
+                <p class="font-semibold">Respuestas explicadas</p>
+                <ol class="mt-2 list-decimal space-y-2 pl-5 text-gray-600">
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 50. Paso 1: 8 + 2 = 10. Paso 2: 5 x 10 = 50.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 3/4. Paso 1: 0,75 = 75/100. Paso 2: simplificar a 3/4.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> $1.800. Paso 1: 900 ÷ 3 = 300. Paso 2: 300 x 6 = 1.800.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 0,4 - 0,5 - 0,65. Paso 1: comparar decimales. Paso 2: ordenar de menor a mayor.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 10. Paso 1: 36 ÷ 6 = 6. Paso 2: 6 + 4 = 10.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 1. Paso 1: 2/3 + 1/3 = 3/3. Paso 2: 3/3 = 1.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 1,65. Paso 1: alinear comas. Paso 2: 1,20 + 0,45 = 1,65.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> $5.000. Paso 1: 2.500 ÷ 5 = 500. Paso 2: 500 x 10 = 5.000.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 16 cm. Paso 1: perimetro = 5 + 3 + 5 + 3. Paso 2: 16 cm.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Isosceles. Paso 1: dos lados iguales. Paso 2: 4, 4 y 6.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div id="math-quiz-6" class="glass rounded-3xl p-6 shadow-soft bg-white/85 border border-[var(--plum)]/20" data-quiz="math6">
+              <div class="flex items-center gap-3">
+                <span class="mini-icon bg-[var(--plum)]/20 text-[var(--plum)] border-[var(--plum)]/30">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 18L18 6" />
+                    <circle cx="7" cy="7" r="2" />
+                    <circle cx="17" cy="17" r="2" />
+                  </svg>
+                </span>
+                <h4 class="text-xl font-bold">Matematicas 6.°</h4>
+              </div>
+              <form class="mt-4 space-y-4 text-sm">
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">1. El mcm de 4 y 6 es...</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q1" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">8</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q1" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">12</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="c">
+                  <legend class="font-semibold">2. 20% de 150 es...</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q2" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">20</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q2" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">25</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q2" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">30</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">3. ¿Cuanto es 2^3?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q3" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">6</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q3" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">8</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q3" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">9</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">4. ¿Cuanto es 3/5 x 10?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q4" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">5</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q4" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">6</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q4" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">8</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">5. El mcd de 18 y 24 es...</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q5" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">3</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q5" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">6</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q5" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">12</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">6. La raiz cuadrada de 81 es...</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q6" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">8</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q6" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">9</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q6" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">12</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">7. ¿Cuanto es 0,5 x 0,2?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q7" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">0,1</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q7" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">1</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q7" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">0,02</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">8. 25% de 200 es...</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q8" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">25</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q8" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">50</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q8" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">75</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">9. ¿Cual es el area de un rectangulo de 8 cm por 6 cm?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q9" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">48 cm2</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q9" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">56 cm2</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q9" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">14 cm2</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">10. Volumen de un prisma de 3 cm x 4 cm x 5 cm.</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q10" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">40 cm3</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q10" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">60 cm3</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="m6q10" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">120 cm3</span>
+                  </label>
+                </fieldset>
+              </form>
+              <button class="mt-4 rounded-full bg-[var(--mint)] px-4 py-2 text-white" data-action="grade">Calcular puntaje</button>
+              <p class="mt-3 text-sm font-semibold" data-result></p>
+              <div class="mt-4 hidden rounded-2xl bg-white p-4 text-sm" data-explanations>
+                <p class="font-semibold">Respuestas explicadas</p>
+                <ol class="mt-2 list-decimal space-y-2 pl-5 text-gray-600">
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 12. Paso 1: multiplos de 4: 4, 8, 12. Paso 2: 12 tambien es multiplo de 6.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 30. Paso 1: 10% de 150 es 15. Paso 2: 20% = 15 x 2 = 30.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 8. Paso 1: 2^3 = 2 x 2 x 2. Paso 2: 8.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 6. Paso 1: 3/5 x 10 = 30/5. Paso 2: 30/5 = 6.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 6. Paso 1: divisores comunes de 18 y 24. Paso 2: el mayor es 6.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 9. Paso 1: buscar el numero que al cuadrado da 81. Paso 2: 9 x 9 = 81.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 0,1. Paso 1: 5 x 2 = 10. Paso 2: dos decimales → 0,10.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 50. Paso 1: 25% = 1/4. Paso 2: 200 ÷ 4 = 50.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 48 cm2. Paso 1: area = base x altura. Paso 2: 8 x 6 = 48.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> 60 cm3. Paso 1: volumen = 3 x 4 x 5. Paso 2: 60 cm3.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="lengua" class="mt-14 page section-shell lang relative overflow-hidden">
+        <div class="no-print absolute -top-10 left-6 h-28 w-28 rounded-full bg-[var(--berry)]/15"></div>
+        <div class="no-print absolute -bottom-12 right-8 h-24 w-24 rounded-full bg-[var(--plum)]/20"></div>
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <span class="icon-badge icon-lang">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 6a2 2 0 0 1 2-2h6a3 3 0 0 1 3 3v13H6a2 2 0 0 0-2 2V6z" />
+                <path d="M20 6a2 2 0 0 0-2-2h-6" />
+              </svg>
+            </span>
+            <div>
+              <p class="text-xs uppercase tracking-wide text-gray-500">Hoja de Lengua</p>
+              <h3 class="title-font text-3xl font-semibold">Lengua</h3>
+            </div>
+          </div>
+          <p class="text-gray-600">Del placer de leer al pensamiento critico. Se trabaja fluidez, comprension, escritura y reflexion gramatical.</p>
+        </div>
+        <div class="mt-8 grid gap-6 lg:grid-cols-3">
+          <article id="lengua-grade-4" class="glass rounded-3xl p-6 shadow-soft bg-white/80 border border-[var(--mint)]/15">
+            <div class="flex items-center gap-3">
+              <span class="mini-icon bg-[var(--sky)] text-[var(--mint)] border-[var(--mint)]/30">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 6a2 2 0 0 1 2-2h6a3 3 0 0 1 3 3v13H6a2 2 0 0 0-2 2V6z" />
+                  <path d="M20 6a2 2 0 0 0-2-2h-6" />
+                </svg>
+              </span>
+              <span class="chip bg-[var(--sky)] text-[var(--mint)]">4.° grado</span>
+            </div>
+            <h4 class="mt-4 text-xl font-bold">Narrativas y puntuacion</h4>
+            <ul class="mt-4 space-y-2 text-sm text-gray-600">
+              <li>Cuentos, leyendas, noticias y cartas.</li>
+              <li>Punto seguido y punto aparte.</li>
+              <li>Relatos orales con descripcion y dialogo.</li>
+              <li>Sustantivos, adjetivos y verbos.</li>
+              <li>Acentuacion general.</li>
+            </ul>
+            <div class="mt-6 rounded-2xl bg-white p-4 text-sm">
+              <p class="font-semibold">Desafio semanal</p>
+              <p>Leer una noticia y reescribirla como cuento corto.</p>
+            </div>
+          </article>
+          <article id="lengua-grade-5" class="glass rounded-3xl p-6 shadow-soft bg-white/80 border border-[var(--berry)]/15">
+            <div class="flex items-center gap-3">
+              <span class="mini-icon bg-[var(--cream)] text-[var(--berry)] border-[var(--berry)]/30">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 20h4l10-10-4-4L4 16v4z" />
+                  <path d="M14 6l4 4" />
+                </svg>
+              </span>
+              <span class="chip bg-[var(--cream)] text-[var(--berry)]">5.° grado</span>
+            </div>
+            <h4 class="mt-4 text-xl font-bold">Textos de estudio y cohesion</h4>
+            <ul class="mt-4 space-y-2 text-sm text-gray-600">
+              <li>Subrayado y resumen de textos de estudio.</li>
+              <li>Cronicas periodisticas y poemas.</li>
+              <li>Conectores para coherencia.</li>
+              <li>Campos semanticos y sinonimos.</li>
+              <li>Tiempos verbales.</li>
+            </ul>
+            <div class="mt-6 rounded-2xl bg-white p-4 text-sm">
+              <p class="font-semibold">Desafio semanal</p>
+              <p>Hacer un resumen de 120 palabras usando conectores.</p>
+            </div>
+          </article>
+          <article id="lengua-grade-6" class="glass rounded-3xl p-6 shadow-soft bg-white/80 border border-[var(--plum)]/15">
+            <div class="flex items-center gap-3">
+              <span class="mini-icon bg-[var(--plum)]/20 text-[var(--plum)] border-[var(--plum)]/30">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M7 9h10" />
+                  <path d="M7 13h6" />
+                  <path d="M5 20l4-4H19a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2z" />
+                </svg>
+              </span>
+              <span class="chip bg-[var(--plum)]/20 text-[var(--plum)]">6.° grado</span>
+            </div>
+            <h4 class="mt-4 text-xl font-bold">Opinion y analisis</h4>
+            <ul class="mt-4 space-y-2 text-sm text-gray-600">
+              <li>Novelas cortas y textos argumentativos.</li>
+              <li>Busqueda critica en internet.</li>
+              <li>Sujeto y predicado basico.</li>
+              <li>Tilde diacritica en pronombres.</li>
+              <li>Debates y exposiciones orales.</li>
+            </ul>
+            <div class="mt-6 rounded-2xl bg-white p-4 text-sm">
+              <p class="font-semibold">Desafio semanal</p>
+              <p>Escribir una opinion con 3 argumentos y una conclusion.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-[1.2fr,0.8fr]">
+          <div class="glass rounded-3xl p-6 shadow-soft">
+            <div class="flex items-center gap-3">
+              <span class="mini-icon bg-[var(--cream)] text-[var(--berry)] border-[var(--berry)]/30">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 6a2 2 0 0 1 2-2h6a3 3 0 0 1 3 3v13H6a2 2 0 0 0-2 2V6z" />
+                  <path d="M20 6a2 2 0 0 0-2-2h-6" />
+                </svg>
+              </span>
+              <h4 class="text-xl font-bold">Infografia: camino lector</h4>
+            </div>
+            <p class="mt-2 text-sm text-gray-600">De la lectura literal a la interpretacion critica.</p>
+            <div class="mt-6 overflow-hidden rounded-2xl bg-white p-4">
+              <svg viewBox="0 0 700 260" class="h-60 w-full" role="img" aria-label="Progresion lectora">
+                <defs>
+                  <linearGradient id="langFlow" x1="0" x2="1">
+                    <stop offset="0%" stop-color="#e63946" />
+                    <stop offset="100%" stop-color="#6d597a" />
+                  </linearGradient>
+                </defs>
+                <rect x="30" y="50" width="150" height="70" rx="20" fill="#fff1f2" />
+                <text x="55" y="92" font-size="16" font-weight="600" fill="#1f2933">Leer</text>
+                <rect x="210" y="30" width="160" height="70" rx="20" fill="#e5f4ff" />
+                <text x="235" y="72" font-size="16" font-weight="600" fill="#1f2933">Comprender</text>
+                <rect x="210" y="140" width="160" height="70" rx="20" fill="#fef3c7" />
+                <text x="240" y="182" font-size="16" font-weight="600" fill="#1f2933">Resumir</text>
+                <rect x="410" y="85" width="160" height="70" rx="20" fill="#ede7f6" />
+                <text x="440" y="127" font-size="16" font-weight="600" fill="#1f2933">Opinar</text>
+                <rect x="580" y="85" width="90" height="70" rx="20" fill="#d1fae5" />
+                <text x="595" y="127" font-size="16" font-weight="600" fill="#1f2933">Crear</text>
+                <path d="M180 85 L210 65" stroke="url(#langFlow)" stroke-width="4" />
+                <path d="M180 85 L210 175" stroke="url(#langFlow)" stroke-width="4" />
+                <path d="M370 65 L410 120" stroke="url(#langFlow)" stroke-width="4" />
+                <path d="M370 175 L410 120" stroke="url(#langFlow)" stroke-width="4" />
+                <path d="M570 120 L580 120" stroke="url(#langFlow)" stroke-width="4" />
+                <text x="35" y="235" font-size="14" fill="#6b7280">Progresion hacia la autonomia y pensamiento critico.</text>
+              </svg>
+            </div>
+          </div>
+          <div class="glass rounded-3xl p-6 shadow-soft">
+            <div class="flex items-center gap-3">
+              <span class="mini-icon bg-[var(--cream)] text-[var(--berry)] border-[var(--berry)]/30">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 20h4l10-10-4-4L4 16v4z" />
+                  <path d="M14 6l4 4" />
+                </svg>
+              </span>
+              <h4 class="text-xl font-bold">Formulario de lectura</h4>
+            </div>
+            <p class="mt-2 text-sm text-gray-600">Registro semanal de fluidez y comprension.</p>
+            <form class="mt-4 space-y-4 text-sm">
+              <label class="block">
+                <span class="font-semibold">Texto trabajado</span>
+                <input class="mt-2 w-full rounded-xl border border-gray-200 p-2" type="text" placeholder="Titulo del texto" />
+              </label>
+              <label class="block">
+                <span class="font-semibold">Tiempo de lectura</span>
+                <input class="mt-2 w-full rounded-xl border border-gray-200 p-2" type="number" placeholder="minutos" />
+              </label>
+              <label class="block">
+                <span class="font-semibold">Nivel de comprension</span>
+                <select class="mt-2 w-full rounded-xl border border-gray-200 p-2">
+                  <option>Comprendi todo</option>
+                  <option>Comprendi la mayor parte</option>
+                  <option>Necesito releer</option>
+                </select>
+              </label>
+              <label class="block">
+                <span class="font-semibold">Palabra nueva aprendida</span>
+                <input class="mt-2 w-full rounded-xl border border-gray-200 p-2" type="text" placeholder="Ej: argumento" />
+              </label>
+              <button type="button" class="rounded-full bg-[var(--plum)] px-4 py-2 text-white">Guardar</button>
+            </form>
+          </div>
+        </div>
+
+        <div id="cuestionarios-lengua" class="mt-12">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              <span class="mini-icon bg-[var(--cream)] text-[var(--berry)] border-[var(--berry)]/30">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="8" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </span>
+              <h4 class="text-2xl font-bold">Cuestionarios de Lengua</h4>
+            </div>
+            <p class="text-sm text-gray-600">
+              Evaluaciones separadas por grado para fortalecer lectura, escritura y gramatica sin mezclar conceptos.
+            </p>
+          </div>
+          <div class="mt-6 grid gap-6 lg:grid-cols-2">
+            <div id="lengua-quiz-4" class="glass rounded-3xl p-6 shadow-soft bg-white/85 border border-[var(--mint)]/20" data-quiz="lang4">
+              <div class="flex items-center gap-3">
+                <span class="mini-icon bg-[var(--sky)] text-[var(--mint)] border-[var(--mint)]/30">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 6a2 2 0 0 1 2-2h6a3 3 0 0 1 3 3v13H6a2 2 0 0 0-2 2V6z" />
+                    <path d="M20 6a2 2 0 0 0-2-2h-6" />
+                  </svg>
+                </span>
+                <h4 class="text-xl font-bold">Lengua 4.°</h4>
+              </div>
+              <form class="mt-4 space-y-4 text-sm">
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">1. ¿Cual es el uso correcto del punto aparte?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q1" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Separar ideas distintas en un texto.</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q1" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Unir dos oraciones cortas.</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">2. ¿Que palabra es un verbo?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q2" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Alegre</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q2" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Correr</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">3. ¿Cual es un sustantivo?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q3" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Niña</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q3" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Bonito</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q3" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Salta</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">4. ¿Cual palabra lleva tilde?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q4" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Árbol</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q4" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Casa</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q4" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Mesa</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">5. ¿Cual es un adjetivo?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q5" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Pequeño</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q5" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Casa</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q5" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Correr</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">6. El plural de "lápiz" es...</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q6" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">lapices</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q6" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">lápices</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q6" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">lapizs</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">7. ¿Cual oracion tiene punto seguido correctamente?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q7" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Llegamos temprano. Jugamos en la plaza.</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q7" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Llegamos temprano jugamos en la plaza.</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q7" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Llegamos temprano, jugamos en la plaza.</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">8. ¿Que texto es una noticia?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q8" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Cuenta un hecho real y responde a quien, que y cuando.</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q8" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Relata una aventura con personajes magicos.</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q8" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Explica como hacer una receta.</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">9. ¿Que signo separa oraciones dentro de un parrafo?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q9" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Punto seguido</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q9" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Dos puntos</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q9" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Comillas</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="c">
+                  <legend class="font-semibold">10. Al iniciar un texto, la primera letra va en...</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q10" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">minuscula</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q10" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">negrita</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l4q10" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">mayuscula</span>
+                  </label>
+                </fieldset>
+              </form>
+              <button class="mt-4 rounded-full bg-[var(--plum)] px-4 py-2 text-white" data-action="grade">Calcular puntaje</button>
+              <p class="mt-3 text-sm font-semibold" data-result></p>
+              <div class="mt-4 hidden rounded-2xl bg-white p-4 text-sm" data-explanations>
+                <p class="font-semibold">Respuestas explicadas</p>
+                <ol class="mt-2 list-decimal space-y-2 pl-5 text-gray-600">
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Separar ideas distintas. Paso 1: cerrar una idea. Paso 2: iniciar otro parrafo.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Correr. Paso 1: buscar una accion. Paso 2: correr es verbo.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Niña. Paso 1: nombra persona. Paso 2: es sustantivo.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Árbol. Paso 1: es esdrujula. Paso 2: siempre lleva tilde.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Pequeño. Paso 1: describe. Paso 2: indica tamaño.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> lápices. Paso 1: terminan en z → ces. Paso 2: mantiene tilde.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Llegamos temprano. Jugamos en la plaza. Paso 1: dos oraciones. Paso 2: punto seguido.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Texto con hecho real y datos basicos. Paso 1: informa. Paso 2: responde quien, que, cuando.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Punto seguido. Paso 1: separa oraciones. Paso 2: no cambia de parrafo.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> mayuscula. Paso 1: inicio de texto. Paso 2: nombres propios.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div id="lengua-quiz-5" class="glass rounded-3xl p-6 shadow-soft bg-white/85 border border-[var(--berry)]/20" data-quiz="lang5">
+              <div class="flex items-center gap-3">
+                <span class="mini-icon bg-[var(--cream)] text-[var(--berry)] border-[var(--berry)]/30">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 20h4l10-10-4-4L4 16v4z" />
+                    <path d="M14 6l4 4" />
+                  </svg>
+                </span>
+                <h4 class="text-xl font-bold">Lengua 5.°</h4>
+              </div>
+              <form class="mt-4 space-y-4 text-sm">
+                <fieldset class="space-y-3" data-answer="c">
+                  <legend class="font-semibold">1. ¿Cual conector indica consecuencia?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q1" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Sin embargo</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q1" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Aunque</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q1" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Por lo tanto</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">2. ¿Que tiempo verbal es "comi"?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q2" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Pasado</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q2" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Presente</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">3. ¿Que palabra es sinonimo de "feliz"?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q3" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Contento</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q3" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Rapido</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q3" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Dulce</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">4. En un resumen, ¿que se debe evitar?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q4" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Copiar todo el texto</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q4" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Usar tus palabras</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q4" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Mantener ideas principales</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">5. ¿Que conector indica causa?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q5" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">porque</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q5" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">sin embargo</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q5" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">aunque</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="c">
+                  <legend class="font-semibold">6. ¿Que tiempo verbal es "ire"?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q6" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Pasado</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q6" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Presente</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q6" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Futuro</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">7. "taza", "vaso" y "plato" pertenecen al campo semantico de...</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q7" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">ropa</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q7" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">vajilla</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q7" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">transporte</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">8. En un poema se organiza el texto en...</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q8" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">versos y estrofas</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q8" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">titulos y subtitulos</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q8" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">viñetas y cuadros</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">9. ¿Que es una cronica?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q9" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Un cuento con personajes fantasticos.</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q9" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Relato periodistico de un hecho en orden temporal.</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q9" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Un texto con instrucciones de cocina.</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">10. ¿Que opcion mejora la cohesion?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q10" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Fui al parque. Luego merende.</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q10" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Fui al parque. Merende.</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l5q10" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Fui al parque, merende.</span>
+                  </label>
+                </fieldset>
+              </form>
+              <button class="mt-4 rounded-full bg-[var(--plum)] px-4 py-2 text-white" data-action="grade">Calcular puntaje</button>
+              <p class="mt-3 text-sm font-semibold" data-result></p>
+              <div class="mt-4 hidden rounded-2xl bg-white p-4 text-sm" data-explanations>
+                <p class="font-semibold">Respuestas explicadas</p>
+                <ol class="mt-2 list-decimal space-y-2 pl-5 text-gray-600">
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Por lo tanto. Paso 1: indica resultado. Paso 2: conecta con consecuencia.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Pasado. Paso 1: accion ya ocurrio. Paso 2: verbo en pasado.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Contento. Paso 1: buscar sinonimo. Paso 2: mismo significado.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Copiar todo el texto. Paso 1: el resumen sintetiza. Paso 2: usar ideas clave.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> porque. Paso 1: responde "por que". Paso 2: explica la causa.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Futuro. Paso 1: ocurrira despues. Paso 2: "ire" es futuro.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> vajilla. Paso 1: objetos de mesa. Paso 2: taza, vaso, plato.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> versos y estrofas. Paso 1: poema en versos. Paso 2: versos forman estrofas.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Relato periodistico en orden temporal. Paso 1: hecho real. Paso 2: se cuenta por tiempos.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Fui al parque. Luego merende. Paso 1: conector temporal. Paso 2: mejora cohesion.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div id="lengua-quiz-6" class="glass rounded-3xl p-6 shadow-soft bg-white/85 border border-[var(--plum)]/20" data-quiz="lang6">
+              <div class="flex items-center gap-3">
+                <span class="mini-icon bg-[var(--plum)]/20 text-[var(--plum)] border-[var(--plum)]/30">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M7 9h10" />
+                    <path d="M7 13h6" />
+                    <path d="M5 20l4-4H19a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2z" />
+                  </svg>
+                </span>
+                <h4 class="text-xl font-bold">Lengua 6.°</h4>
+              </div>
+              <form class="mt-4 space-y-4 text-sm">
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">1. En "El perro duerme", el sujeto es...</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q1" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">duerme</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q1" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">El perro</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="c">
+                  <legend class="font-semibold">2. ¿Cual palabra lleva tilde diacritica?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q2" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">como</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q2" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">tu</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q2" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">tú</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">3. ¿Cual enunciado es una opinion?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q3" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">El agua hierve a 100°C.</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q3" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Creo que la escuela es importante.</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q3" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">La Tierra gira alrededor del Sol.</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">4. ¿Cual opcion usa bien la tilde diacritica?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q4" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">El llego tarde.</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q4" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Él llegó tarde.</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q4" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Mi mochila.</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">5. En "Ana escribio una carta", el predicado es...</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q5" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Ana</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q5" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">escribio una carta</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q5" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">carta</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">6. ¿Cual es una fuente confiable?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q6" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Un sitio oficial del gobierno.</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q6" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Un video sin autor identificado.</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q6" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Una cadena de mensajes.</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">7. Un argumento es...</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q7" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Una lista de palabras sueltas.</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q7" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Una razon que sostiene una opinion.</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q7" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">Un titulo llamativo.</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="a">
+                  <legend class="font-semibold">8. En un texto de opinion, la postura principal se llama...</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q8" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">tesis</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q8" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">saludo</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q8" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">dialogo</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="b">
+                  <legend class="font-semibold">9. ¿Cual conector introduce un contraargumento?</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q9" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">porque</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q9" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">sin embargo</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q9" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">por ejemplo</span>
+                  </label>
+                </fieldset>
+                <fieldset class="space-y-3" data-answer="c">
+                  <legend class="font-semibold">10. Al final de un texto de opinion se recomienda incluir...</legend>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q10" value="a" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">solo preguntas</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q10" value="b" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">un listado de palabras</span>
+                  </label>
+                  <label class="quiz-option flex items-center gap-2">
+                    <input type="radio" name="l6q10" value="c" class="hidden" />
+                    <span class="flex-1 rounded-xl border border-gray-200 p-2">una conclusion</span>
+                  </label>
+                </fieldset>
+              </form>
+              <button class="mt-4 rounded-full bg-[var(--plum)] px-4 py-2 text-white" data-action="grade">Calcular puntaje</button>
+              <p class="mt-3 text-sm font-semibold" data-result></p>
+              <div class="mt-4 hidden rounded-2xl bg-white p-4 text-sm" data-explanations>
+                <p class="font-semibold">Respuestas explicadas</p>
+                <ol class="mt-2 list-decimal space-y-2 pl-5 text-gray-600">
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> El perro. Paso 1: preguntar "quien". Paso 2: es el sujeto.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> tú. Paso 1: pronombre personal. Paso 2: lleva tilde diacritica.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Creo que la escuela es importante. Paso 1: aparece "creo". Paso 2: expresa opinion.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Él llegó tarde. Paso 1: "él" es pronombre. Paso 2: se distingue de "el".</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> escribio una carta. Paso 1: es lo que se dice del sujeto. Paso 2: es predicado.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Un sitio oficial. Paso 1: autor claro. Paso 2: informacion verificable.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> Una razon que sostiene una opinion. Paso 1: explica. Paso 2: convence.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> tesis. Paso 1: idea principal. Paso 2: postura del autor.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> sin embargo. Paso 1: marca contraste. Paso 2: introduce contraargumento.</li>
+                  <li><span class="font-semibold text-gray-800">Correcta:</span> una conclusion. Paso 1: retoma la idea. Paso 2: cierre final.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="seguimiento" class="mt-16 page section-shell relative overflow-hidden">
+        <div class="no-print absolute -top-10 right-8 h-24 w-24 rounded-full bg-[var(--mint)]/15"></div>
+        <div class="no-print absolute -bottom-12 left-8 h-28 w-28 rounded-full bg-[var(--sun)]/20"></div>
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <span class="icon-badge icon-progress">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19h16" />
+                <path d="M7 16V8" />
+                <path d="M12 16V5" />
+                <path d="M17 16v-6" />
+              </svg>
+            </span>
+            <div>
+              <p class="text-xs uppercase tracking-wide text-gray-500">Hoja de Seguimiento</p>
+              <h3 class="title-font text-3xl font-semibold">Seguimiento y progreso</h3>
+            </div>
+          </div>
+          <p class="text-gray-600">Marca los logros alcanzados y observa el avance general.</p>
+        </div>
+        <div class="mt-8 grid gap-6 lg:grid-cols-[0.8fr,1.2fr]">
+          <div class="glass rounded-3xl p-6 shadow-soft">
+            <div class="flex items-center gap-3">
+              <span class="mini-icon bg-[var(--sky)] text-[var(--mint)] border-[var(--mint)]/30">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 19a7 7 0 1 1 14 0" />
+                  <path d="M12 12l4-4" />
+                  <circle cx="12" cy="12" r="1" />
+                </svg>
+              </span>
+              <h4 class="text-xl font-bold">Barra de autonomia</h4>
+            </div>
+            <div class="mt-6 flex items-center gap-4">
+              <div class="progress-ring h-24 w-24 rounded-full grid place-items-center" style="--progress: 0%">
+                <div class="h-16 w-16 rounded-full bg-white grid place-items-center text-sm font-bold" data-progress-label>0%</div>
+              </div>
+              <div>
+                <p class="font-semibold">Meta: 80% de logros</p>
+                <p class="text-sm text-gray-600">Indicador de autonomia en problemas y fluidez lectora.</p>
+              </div>
+            </div>
+            <div class="mt-6 space-y-3 text-sm">
+              <label class="flex items-center gap-3">
+                <input class="progress-check" type="checkbox" />
+                <span>Resuelve problemas con estrategia propia.</span>
+              </label>
+              <label class="flex items-center gap-3">
+                <input class="progress-check" type="checkbox" />
+                <span>Lee en voz alta con buena entonacion.</span>
+              </label>
+              <label class="flex items-center gap-3">
+                <input class="progress-check" type="checkbox" />
+                <span>Explica por que una respuesta es correcta.</span>
+              </label>
+              <label class="flex items-center gap-3">
+                <input class="progress-check" type="checkbox" />
+                <span>Escribe textos con inicio, desarrollo y cierre.</span>
+              </label>
+              <label class="flex items-center gap-3">
+                <input class="progress-check" type="checkbox" />
+                <span>Usa fuentes confiables en internet.</span>
+              </label>
+            </div>
+          </div>
+          <div class="glass rounded-3xl p-6 shadow-soft">
+            <div class="flex items-center gap-3">
+              <span class="mini-icon bg-[var(--cream)] text-[var(--berry)] border-[var(--berry)]/30">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="5" y="4" width="14" height="16" rx="2" />
+                  <path d="M9 8h6" />
+                  <path d="M9 12h6" />
+                  <path d="M9 16h4" />
+                </svg>
+              </span>
+              <h4 class="text-xl font-bold">Checklist semanal (imprimible)</h4>
+            </div>
+            <p class="mt-2 text-sm text-gray-600">Completar al final de cada semana.</p>
+            <div class="mt-4 grid gap-3 text-sm md:grid-cols-2">
+              <label class="flex items-center gap-3"><input class="progress-check" type="checkbox" /> Resolver 5 problemas de numeros.</label>
+              <label class="flex items-center gap-3"><input class="progress-check" type="checkbox" /> Practicar fracciones o decimales.</label>
+              <label class="flex items-center gap-3"><input class="progress-check" type="checkbox" /> Dibujar una figura geometrica.</label>
+              <label class="flex items-center gap-3"><input class="progress-check" type="checkbox" /> Leer un texto en voz alta.</label>
+              <label class="flex items-center gap-3"><input class="progress-check" type="checkbox" /> Escribir un resumen breve.</label>
+              <label class="flex items-center gap-3"><input class="progress-check" type="checkbox" /> Revisar ortografia y tildes.</label>
+              <label class="flex items-center gap-3"><input class="progress-check" type="checkbox" /> Resolver un multiple choice.</label>
+              <label class="flex items-center gap-3"><input class="progress-check" type="checkbox" /> Presentar un mini debate oral.</label>
+            </div>
+            <div class="mt-6 rounded-2xl bg-white p-4 text-sm">
+              <p class="font-semibold">Tip Cordoba</p>
+              <p>Practicar con problemas reales (compras, medidas, mapas) fortalece la autonomia.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <a
+      href="#indice"
+      class="floating-index no-print rounded-full bg-[var(--ink)] px-4 py-3 text-sm font-semibold text-white shadow-soft hover:bg-[var(--mint)] transition"
+      >Volver al indice</a>
+
+    <footer class="mt-20 bg-[var(--ink)] text-white">
+      <div class="mx-auto max-w-6xl px-6 py-10">
+        <div class="flex flex-col gap-2">
+          <p class="text-sm uppercase tracking-wide text-white/60">Plan de estudio 2026</p>
+          <p class="text-lg font-semibold">Listo para imprimir y adaptar a cada semana.</p>
+          <p class="text-sm text-white/70">Basado en los NAP y las progresiones de aprendizaje de Cordoba.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const quizzes = document.querySelectorAll("[data-quiz]");
+      quizzes.forEach((quiz) => {
+        const button = quiz.querySelector("[data-action='grade']");
+        const result = quiz.querySelector("[data-result]");
+
+        if (button) {
+          button.addEventListener("click", () => {
+            const questions = quiz.querySelectorAll("fieldset[data-answer]");
+            let score = 0;
+            questions.forEach((question) => {
+              const answer = question.dataset.answer;
+              const optionSpans = question.querySelectorAll("label span");
+              optionSpans.forEach((span) => {
+                span.classList.remove("option-correct", "option-wrong");
+              });
+              const inputs = question.querySelectorAll("input");
+              inputs.forEach((input) => {
+                const span = input.nextElementSibling;
+                if (!span) return;
+                if (input.value === answer) {
+                  span.classList.add("option-correct");
+                }
+                if (input.checked && input.value !== answer) {
+                  span.classList.add("option-wrong");
+                }
+              });
+              const checked = question.querySelector("input:checked");
+              if (checked && checked.value === answer) {
+                score += 1;
+              }
+            });
+            const total = questions.length;
+            const percentage = Math.round((score / total) * 100);
+            result.textContent = `Puntaje: ${score}/${total} (${percentage}%)`;
+            const explanations = quiz.querySelector("[data-explanations]");
+            if (explanations) {
+              explanations.classList.remove("hidden");
+            }
+          });
+        }
+      });
+
+      const progressChecks = document.querySelectorAll(".progress-check");
+      const progressRing = document.querySelector(".progress-ring");
+      const progressLabel = document.querySelector("[data-progress-label]");
+
+      const updateProgress = () => {
+        const total = progressChecks.length;
+        const checked = Array.from(progressChecks).filter((box) => box.checked).length;
+        const percent = Math.round((checked / total) * 100);
+        if (progressRing) {
+          progressRing.style.setProperty("--progress", `${percent}%`);
+        }
+        if (progressLabel) {
+          progressLabel.textContent = `${percent}%`;
+        }
+      };
+
+      progressChecks.forEach((box) => {
+        box.addEventListener("change", updateProgress);
+      });
+    </script>
+  </body>
+</html>
